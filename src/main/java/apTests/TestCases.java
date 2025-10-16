@@ -3,17 +3,14 @@ package apTests;
 
 import java.net.MalformedURLException;
 import java.net.URL;
+import java.util.List;
 import java.util.concurrent.TimeUnit;
-import org.openqa.selenium.chrome.ChromeDriver;
-import io.github.bonigarcia.wdm.WebDriverManager;
-//Selenium Imports
-import java.util.logging.Level;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriverService;
-import org.openqa.selenium.chrome.ChromeOptions;
 
-import org.openqa.selenium.logging.LogType;
-import org.openqa.selenium.logging.LoggingPreferences;
+import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+
+import org.openqa.selenium.WebElement;
+
 import org.openqa.selenium.remote.BrowserType;
 ///
 import org.openqa.selenium.remote.DesiredCapabilities;
@@ -43,11 +40,60 @@ public class TestCases {
 
     }
 
-    public void testCase01() {
-        System.out.println("Start Test case: testCase01");
-        driver.get("https://www.google.com");
-        System.out.println("end Test case: testCase01");
+    public void navigateTourl(){
+        driver.get("https://www.amazon.in");
+    }
+    public void getText(List<WebElement> ele, String keyword){
+        
+        for (WebElement result : ele) {
+            String resultText =result.getText();
+            if(resultText.toLowerCase().contains(keyword)){
+                System.out.println("Laptop text present in product title ");
+                break;
+                
+            }else{
+                System.out.println("Laptop text not present in product title ");
+            }
+            
+        }
     }
 
+    public void testCase01(String title) {
+        System.out.println("Start Test case: testCase01");
+        navigateTourl();
+        String ttl =driver.getTitle();
+        if(ttl.toLowerCase().contains(title)){
+            System.out.println("Totle contains the amazon keyword");
+        }else{
+            System.out.println("Did not found the expected title");
+        }
+        
+
+
+    }
+    public void testCase02(){
+        navigateTourl();
+        WebElement search = driver.findElement(By.id("twotabsearchtextbox"));
+        search.click();
+        search.sendKeys("laptop"+Keys.ENTER);
+        List<WebElement> ele = driver.findElements(By.cssSelector("div[data-cy='title-recipe'] h2 span"));
+        this.getText(ele,"laptop");
+
+
+    }
+    public void testCase03() throws InterruptedException{
+        navigateTourl();
+        WebElement electronicsNavMenu= driver.findElement(By.partialLinkText("Electronics"));
+        electronicsNavMenu.click();
+        String Url= driver.getCurrentUrl();
+        if (Url.contains("electronics")) {
+            System.out.println("Found Electronics text in Url");
+        } else {
+            System.out.println("Not Found Electronics text in Url");
+        }
+        
+
+    }
 }
+
 
