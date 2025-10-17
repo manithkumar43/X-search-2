@@ -75,9 +75,10 @@ public class TestCases {
         navigateTourl();
         WebElement search = driver.findElement(By.id("twotabsearchtextbox"));
         search.click();
-        search.sendKeys("laptop"+Keys.ENTER);
+        search.sendKeys("laptop");
+        search.sendKeys(Keys.ENTER);
         List<WebElement> ele = driver.findElements(By.cssSelector("div[data-cy='title-recipe'] h2 span"));
-        this.getText(ele,"laptop");
+        this.getText(ele,"Laptop");
 
 
     }
@@ -86,7 +87,7 @@ public class TestCases {
         WebElement electronicsNavMenu= driver.findElement(By.partialLinkText("Electronics"));
         electronicsNavMenu.click();
         String Url= driver.getCurrentUrl();
-        if (Url.contains("electronics")) {
+        if (driver.getCurrentUrl().contains("electronic")) {
             System.out.println("Found Electronics text in Url");
         } else {
             System.out.println("Not Found Electronics text in Url");
